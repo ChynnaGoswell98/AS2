@@ -1,0 +1,32 @@
+/*BIT703_ChynnaJadeGoswell_5096608_Assignment2*/
+
+/* Main footer container */
+.footer-container {
+    display: flex;                              /* Use flex layout for horizontal alignment */
+    align-items: center;                        /* Vertically center items */
+    justify-content: space-between;             /* Space out left copyright and link wrapper */
+    padding: 10px 20px;                         /* Inner spacing top/bottom and left/right */
+    background-color: #2c463a;                /* Footer background color */
+    color: white;                             /* Text color */
+    font-size: 16px;                            /* Base font size for footer */
+}
+
+/* Wrapper for footer links */
+.footer-links-wrapper {
+    flex: 1;                                    /* Take up remaining space next to copyright */
+    display: flex;                              /* Flex container for links */
+    justify-content: center;                    /* Center links horizontally inside wrapper */
+}
+
+/* Individual footer links */
+.footer-links a {
+    color: white;                             /* Link color */
+    text-decoration: none;                      /* Remove underline */
+    margin: 0 8px;                              /* Horizontal spacing between links */
+}
+
+/* Hover effect for links */
+.footer-links a:hover {
+    color: #b8dcc5;                          /* Light green on hover for visual feedback */
+}
+

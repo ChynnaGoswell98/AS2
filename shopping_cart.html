@@ -1,0 +1,257 @@
+<!-- BIT703_ChynnaJadeGoswell_5096608_Assignment2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <!-- Layout CSS -->
+    <link rel="stylesheet" href="css/layout.css">
+
+    <!-- Navigation CSS -->
+    <link rel="stylesheet" href="css/custom-nav.css">
+
+    <!-- Footer CSS -->
+    <link rel="stylesheet" href="css/custom-footer.css">
+
+    <!-- jQuery library included for potential DOM manipulation -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation with Bootstrap + custom theme -->
+    <nav class="navbar navbar-expand-lg" style="background-color: #2c463a;">
+    <div class="container-fluid container_flexbox">
+        <!-- Logo -->
+        <a class="navbar-brand" href="home.html">
+        <img src="BIT703-A2-01-AotearoaAdventureGearLogo-Graphic-2025-04.png" alt="Logo" width="200" height="100">
+        </a>
+
+        <!-- Search bar -->
+        <form class="d-flex me-auto" role="search" onsubmit="return searchFunction();">
+        <input class="form-control me-2" type="search" placeholder="Search..." id="searchInput" aria-label="Search">
+        <button class="btn btn-light" type="submit">Search</button>
+        </form>
+
+        <!-- Toggle button for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border-color: white;">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+
+        <!-- Links and Cart -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="help.html">Help</a>
+            </li>
+            <li class="nav-item ms-3">
+            <a href="shopping_cart.html"><button class="btn btn-light">Your Cart</button></a>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+
+    <!-- Main wrapper for normal page flow -->
+    <section id="normal-flow">
+        <div class="container">
+
+            <!-- Checkout Progress Bar -->
+            <div class="checkout-progress">
+                <!-- Each step has a data-step attribute for JS dynamic highlighting -->
+                <div class="step" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Shopping Cart</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Shipping Details</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Payment Options</span>
+                </div>
+            </div>
+
+            <!-- Script to dynamically mark current and completed checkout steps -->
+            <script>
+                // Map page filenames to checkout steps
+                const stepMap = {
+                    'shopping_cart.html': 1,
+                    'shipping_details.html': 2,
+                    'payment_options.html': 3
+                };
+
+                // Get current page filename
+                const page = window.location.pathname.split("/").pop();
+                const currentStep = stepMap[page];
+
+                if (currentStep) {
+                    document.querySelectorAll('.checkout-progress .step').forEach((stepDiv) => {
+                        const stepNum = parseInt(stepDiv.dataset.step);
+                        if (stepNum < currentStep) {
+                            stepDiv.classList.add('completed'); // Steps already finished
+                        } else if (stepNum === currentStep) {
+                            stepDiv.classList.add('current');   // Current active step
+                        } else {
+                            stepDiv.classList.remove('completed', 'current'); // Future steps
+                        }
+                    });
+                }
+            </script>
+
+            <!-- Main Content Area -->
+            <main class="shopping-cart-main">
+                <div class="shopping-cart-row" style="display:flex; gap:30px; flex-wrap:wrap;">
+
+                    <!-- Left Column: Cart Items -->
+                    <div class="cart-items" style="flex:1.6; min-width:280px;">
+                        <h2>Shopping Cart</h2>
+
+                        <!-- Container for cart items populated dynamically via adventureGear.js -->
+                        <div id="cartItemsContainer"></div>
+
+                        <!-- Action Buttons -->
+                        <div class="cart-actions button-container" style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+                            <button class="button" id="cartNextBtn">Next</button>
+                            <button class="button button-secondary">Cancel</button>
+                        </div>
+
+                        <!-- Bootstrap Toast for Cart Alert -->
+                        <div class="position-fixed top-50 start-50 translate-middle p-3" style="z-index: 1080;">
+                            <div id="cartToast" class="toast align-items-center text-center" role="alert" aria-live="assertive" aria-atomic="true">
+                                <div class="toast-body" id="cartToastMessage">
+                                    Please add items into your cart to proceed!
+                                </div>
+                            </div>
+                        </div>
+
+                        <style>
+                            #cartToastMessage {
+                                font-size: 28px !important;
+                                font-weight: bold !important;
+                                color: var(--aag-light-green) !important;
+                                background-color: var(--aag-dark-green) !important;
+                                padding: 30px 50px !important;
+                                border-radius: 12px !important;
+                                box-shadow: 0 5px 20px rgba(0,0,0,0.3) !important;
+                                text-align: center !important;
+                            }
+
+                            #cartToast {
+                                width: auto !important;
+                                max-width: 90%;
+                            }
+                        </style>
+
+                        <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const cartNextBtn = document.getElementById('cartNextBtn');
+                            const cartToastEl = document.getElementById('cartToast');
+                            const cartToast = new bootstrap.Toast(cartToastEl, { delay: 4000 });
+
+                            cartNextBtn.addEventListener('click', () => {
+                                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                                if (cart.length > 0) {
+                                    location.href = 'shipping_details.html';
+                                } else {
+                                    cartToast.show();
+                                }
+                            });
+                        });
+                        </script>
+
+
+                        <style>
+                            #cartToastMessage {
+                                font-size: 28px !important;
+                                font-weight: bold !important;
+                                color: var(--aag-light-green) !important;
+                                background-color: var(--aag-dark-green) !important;
+                                padding: 30px 50px !important;
+                                border-radius: 12px !important;
+                                box-shadow: 0 5px 20px rgba(0,0,0,0.3) !important;
+                                text-align: center !important;
+                            }
+
+                            /* Ensure toast wrapper width doesn't squash text */
+                            #cartToast {
+                                width: auto !important;
+                                max-width: 90%;
+                            }
+                        </style>
+
+
+                    </div>
+
+                    <!-- Right Column: Summary Section -->
+                    <div class="cart-summary" style="flex:1.2; min-width:260px; border:1px solid #ddd; border-radius:6px; padding:20px;">
+                        <h2>Summary</h2>
+
+                        <!-- Optional coupon code input -->
+                        <div class="coupon" style="margin-bottom:15px;">
+                            <label for="coupon" class="product-description">ENTER COUPON CODE</label>
+                            <input type="text" id="coupon" placeholder="Coupon Code" class="newsletter-input">
+                        </div>
+                        <hr>
+
+                        <!-- Summary Items dynamically updated by adventureGear.js -->
+                        <div class="summary-item" style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                            <span>SUBTOTAL</span><span id="subtotal">$0</span>
+                        </div>
+                        <div class="summary-item" style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                            <span>SHIPPING</span><span id="shipping">FREE</span>
+                        </div>
+                        <div class="summary-item" style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                            <span>TAXES</span><span id="taxes">$0</span>
+                        </div>
+                        <hr>
+                        <div class="summary-item" style="display:flex; justify-content:space-between; font-weight:bold; font-size:18px;">
+                            <span>TOTAL</span><span id="total">$0</span>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <p class="copyright">&copy; 2025 Aotearoa Adventure Gear. All rights reserved.</p>
+            <div class="footer-links-wrapper">
+                <div class="footer-links">
+                    <a href="home.html">Home</a> | 
+                    <a href="about.html">About</a> | 
+                    <a href="shop.html">Shop</a> | 
+                    <a href="help.html">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JS file for dynamic content -->
+    <script src="js/shared.js"></script>
+    <script src="js/shopping-cart.js"></script>
+
+    <!-- Bootstrap JS-->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

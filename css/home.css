@@ -1,0 +1,84 @@
+/*BIT703_ChynnaJadeGoswell_5096608_Assignment2*/
+
+/* Paragraph centering in Row 5 */
+.row p {
+    text-align: center;                         /* Center text horizontally */
+}
+
+/* Carousel control arrows */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black background */
+    border-radius: 50%;                  /* round arrows */
+    width: 40px;
+    height: 40px;
+    background-size: 100%, 100%;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 50px; /* make clickable area bigger */
+}
+
+#about-shop p {
+    text-align: center;                         /* Center text for about-shop section */
+}
+
+/* Flexbox Footer Styling */
+.footer_flexbox {
+    display: flex;                              /* Flex layout for footer content */
+    align-items: center;                        /* Vertically center items */
+    justify-content: space-between;             /* Spread items across full width */
+    gap: 20px;                                  /* Space between footer items */
+    padding: 15px 20px;                         /* Inner padding for spacing */
+    background-color: #2c463a;                /* Dark green footer background */
+    color: white;                             /* Footer text color */
+    text-align: center;                         /* Center text if items wrap vertically */
+    font-size: 18px;                            /* Consistent footer text size */
+}
+
+/* Footer links */
+.footer_flexbox a,
+.footer_flexbox a:visited {
+    color: white !important;      /* white for normal and visited links */
+    text-decoration: none;
+}
+
+.footer_flexbox a:hover {
+    color: var(--aag-light-green) !important; /* hover color matches your theme */
+}
+
+/* Newsletter heading + paragraph */
+.row h2, 
+.row p {
+    color: var(--aag-dark-green) !important;
+}
+
+/* Newsletter input box */
+#newsletterEmail.form-control {
+    border: 2px solid var(--aag-dark-green) !important;
+}
+
+/* Newsletter Subscribe button */
+.btn-primary {
+    background-color: var(--aag-dark-green) !important;
+    border-color: var(--aag-dark-green) !important;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: var(--aag-light-green) !important;
+    color: var(--aag-dark-green) !important;
+}
+
+/* Newsletter Toast Message Styling */
+#newsletterToastMessage {
+    font-size: 28px !important;                 /* bigger, noticeable text */
+    font-weight: bold !important;
+    text-align: center !important;
+    color: var(--aag-light-green) !important;
+    background-color: var(--aag-dark-green) !important;
+    padding: 30px 50px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3) !important;
+}

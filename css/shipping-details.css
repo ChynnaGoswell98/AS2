@@ -1,0 +1,8 @@
+/*BIT703_ChynnaJadeGoswell_5096608_Assignment2*/
+
+input[type="radio"][disabled] + small {
+    color: #888; /* make the text grey when disabled */
+}
+input[type="radio"][disabled] {
+    cursor: not-allowed;
+}

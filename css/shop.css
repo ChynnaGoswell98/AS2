@@ -1,0 +1,149 @@
+/* BIT703_ChynnaJadeGoswell_5096608_Assignment2 */
+
+/*  Shop Search Container  */
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px auto;
+    max-width: 640px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.search-container input {
+    flex: 1 1 380px;
+    min-width: 160px;
+    max-width: calc(100% - 120px);
+    padding: 8px 12px;
+    font-size: 16px;
+}
+
+.search-container .button {
+    margin: 0;
+    padding: 10px 16px;
+    white-space: nowrap;
+}
+
+/* Newsletter Section  */
+#shop-newsletter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Left Column: Newsletter Image */
+#shop-newsletter-row .newsletter-left {
+    flex: 1 1 300px;
+    max-width: 400px;
+}
+
+#shop-newsletter-row .newsletter-left img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right Column: Input + Button */
+#shop-newsletter-row .newsletter-right {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#shop-newsletter-row .newsletter-right h2 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* Form: Input and Button side by side */
+#shop-newsletter-row .newsletter-right form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: center; /* vertically center */
+}
+
+/* Input field */
+#shop-newsletter-row .newsletter-right input#newsletterEmail {
+    flex: 1 1 auto;
+    min-width: 200px;
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 2px solid var(--aag-dark-green) !important;
+}
+
+/* Subscribe Button */
+#shop-newsletter-row .newsletter-right button.btn-primary {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 10px 16px;
+    font-size: 16px;
+    background-color: var(--aag-dark-green) !important;
+    border-color: var(--aag-dark-green) !important;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+/* Featured Product & Category Tiles */
+.product-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;                                  /* spacing between tiles */
+    padding: 10px 0;                            /* vertical padding */
+    justify-content: center;                    /* center tiles horizontally */
+}
+
+/* Each tile wrapper */
+.product-tiles .tile {
+    background-color: var(--aag-light-green);
+    border: 2px solid var(--aag-dark-green);
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 180px;                           /* keeps images from being too big */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Tile link styling */
+.product-tiles .tile a {
+    text-decoration: none;
+    color: var(--aag-dark-green);
+}
+
+/* Tile image */
+.product-tiles .tile img {
+    width: 100%;
+    height: auto;
+    max-width: 150px;                           /* consistent image size */
+    border-radius: 6px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Tile text: product/category name */
+.product-tiles .tile .product-name {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+/* Product price (only for product tiles) */
+.product-tiles .tile .product-price {
+    font-size: 13px;
+    color: var(--aag-dark-green);
+}
+
+/* Product rating (only for product tiles) */
+.product-tiles .tile .product-rating {
+    font-size: 12px;
+    margin-top: 4px;
+}

@@ -1,0 +1,37 @@
+/*BIT703_ChynnaJadeGoswell_5096608_Assignment2*/
+
+/* Navbar links */
+.navbar-nav .nav-link {
+    color: white !important;
+    font-size: 18px;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #b8dcc5 !important;
+}
+
+/* Cart Button */
+.navbar-nav .btn {
+    background-color: white;
+    color: #2c463a;
+    padding: 12px 22px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+}
+
+.navbar-nav .btn:hover {
+    background-color: #b8dcc5;
+    color: #1f322b;
+}
+
+/* Search Input */
+.navbar .form-control {
+    min-width: 180px;
+    max-width: 300px;
+}
+
+
+

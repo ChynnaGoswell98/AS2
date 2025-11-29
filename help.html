@@ -1,0 +1,107 @@
+<!-- BIT703_ChynnaJadeGoswell_5096608_Assignment2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+
+     <!-- Layout CSS -->
+    <link rel="stylesheet" href="css/layout.css">
+
+    <!-- Navigation CSS -->
+    <link rel="stylesheet" href="css/custom-nav.css">
+
+    <!-- Footer CSS -->
+    <link rel="stylesheet" href="css/custom-footer.css">
+
+    <!-- jQuery library for DOM manipulation (if needed) -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation with Bootstrap + custom theme -->
+    <nav class="navbar navbar-expand-lg" style="background-color: #2c463a;">
+    <div class="container-fluid container_flexbox">
+        <!-- Logo -->
+        <a class="navbar-brand" href="home.html">
+        <img src="BIT703-A2-01-AotearoaAdventureGearLogo-Graphic-2025-04.png" alt="Logo" width="200" height="100">
+        </a>
+
+        <!-- Search bar -->
+        <form class="d-flex me-auto" role="search" onsubmit="return searchFunction();">
+        <input class="form-control me-2" type="search" placeholder="Search..." id="searchInput" aria-label="Search">
+        <button class="btn btn-light" type="submit">Search</button>
+        </form>
+
+        <!-- Toggle button for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border-color: white;">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+
+        <!-- Links and Cart -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="help.html">Help</a>
+            </li>
+            <li class="nav-item ms-3">
+            <a href="shopping_cart.html"><button class="btn btn-light">Your Cart</button></a>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+
+    <!--Normal Flow for the layout of the page-->
+    <section id="normal-flow">
+        <div class="container">           
+            
+            <!--Main Content Area-->
+            <main>
+
+                <!--Row 1 content - About Us Information-->
+                <div class="row">
+                    <h1>Help</h1>
+                    <p>Page is coming soon!</p>
+                </div>
+
+            </main>
+
+        </div>
+    </section>
+
+    <!--Footer-->
+    <footer>
+        <div class="footer-container">
+            <p class="copyright">&copy; 2025 Aotearoa Adventure Gear. All rights reserved.</p>
+            <div class="footer-links-wrapper">
+                <div class="footer-links">
+                    <a href="home.html">Home</a> | 
+                    <a href="about.html">About</a> | 
+                    <a href="shop.html">Shop</a> | 
+                    <a href="help.html">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS-->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

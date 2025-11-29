@@ -1,0 +1,372 @@
+<!-- BIT703_ChynnaJadeGoswell_5096608_Assignment2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options</title>
+
+    <!-- Layout CSS -->
+    <link rel="stylesheet" href="css/layout.css">
+
+    <!-- Navigation CSS -->
+    <link rel="stylesheet" href="css/custom-nav.css">
+
+    <!-- Footer CSS -->
+    <link rel="stylesheet" href="css/custom-footer.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation with Bootstrap + custom theme -->
+    <nav class="navbar navbar-expand-lg" style="background-color: #2c463a;">
+    <div class="container-fluid container_flexbox">
+        <!-- Logo -->
+        <a class="navbar-brand" href="home.html">
+        <img src="BIT703-A2-01-AotearoaAdventureGearLogo-Graphic-2025-04.png" alt="Logo" width="200" height="100">
+        </a>
+
+        <!-- Search bar -->
+        <form class="d-flex me-auto" role="search" onsubmit="return searchFunction();">
+        <input class="form-control me-2" type="search" placeholder="Search..." id="searchInput" aria-label="Search">
+        <button class="btn btn-light" type="submit">Search</button>
+        </form>
+
+        <!-- Toggle button for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="border-color: white;">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+
+        <!-- Links and Cart -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="help.html">Help</a>
+            </li>
+            <li class="nav-item ms-3">
+            <a href="shopping_cart.html"><button class="btn btn-light">Your Cart</button></a>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+
+    <!-- Main wrapper -->
+    <section id="normal-flow">
+        <div class="container">           
+
+            <!-- Checkout Progress -->
+            <div class="checkout-progress">
+                <div class="step" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Shopping Cart</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Shipping Details</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Payment Options</span>
+                </div>
+            </div>
+
+            <script>
+            // Highlight the current checkout step
+            const stepMap = {
+                'shopping_cart.html': 1,
+                'shipping_details.html': 2,
+                'payment_options.html': 3
+            };
+            const page = window.location.pathname.split("/").pop();
+            const currentStep = stepMap[page];
+
+            if (currentStep) {
+                document.querySelectorAll('.checkout-progress .step').forEach((stepDiv) => {
+                    const stepNum = parseInt(stepDiv.dataset.step);
+                    if (stepNum < currentStep) {
+                        stepDiv.classList.add('completed');
+                    } else if (stepNum === currentStep) {
+                        stepDiv.classList.add('current');
+                    } else {
+                        stepDiv.classList.remove('completed', 'current');
+                    }
+                });
+            }
+            </script>
+
+            <!-- Main Content Area -->
+            <main class="payment-options-main">
+                <div class="payment-options-row d-flex gap-3 flex-wrap">
+
+                    <!-- Payment Form (Left Block) -->
+                    <div class="payment-options" style="flex:1.8; min-width:300px;">
+                        <h2>Payment Method</h2>
+                        <form id="paymentForm" novalidate>
+
+                            <!-- Credit Card Option -->
+                            <div class="payment-option card mb-3 p-3 border rounded">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="creditCardOption" value="Credit Card" checked required>
+                                    <label class="form-check-label fw-bold" for="creditCardOption">Credit Card</label>
+                                </div>
+                                <p class="text-muted small">Enter credit card details below:</p>
+
+                                <!-- Card fields: number, expiry, CVV inline -->
+                                <div class="row g-2 mt-2">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" name="cardNumber" placeholder="0000 0000 0000 0000" pattern="\d{16}" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" name="expiry" placeholder="MM / YY" pattern="\d{2}/\d{2}" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" name="cvv" placeholder="CVV" pattern="\d{3,4}" required>
+                                    </div>
+                                </div>
+
+                                <!-- Card Holder Name under the row -->
+                                <div class="mt-2">
+                                    <input type="text" class="form-control" name="cardHolder" placeholder="Card Holder Name" required>
+                                </div>
+                            </div>
+
+                            <!-- PayPal Option -->
+                            <div class="payment-option card mb-3 p-3 border rounded">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="paypalOption" value="PayPal" required>
+                                    <label class="form-check-label fw-bold" for="paypalOption">PayPal</label>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <p class="text-muted mb-0">Continue order with payment via PayPal</p>
+                                    <img src="paypal.png" alt="PayPal" class="img-fluid" style="height:70px;">
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-2 mt-3">
+                                <button type="button" class="btn btn-success flex-fill" id="payNowBtn">Pay Now</button>
+                                <button type="button" class="btn btn-danger flex-fill" data-bs-toggle="modal" data-bs-target="#cancelModal">Cancel</button>
+                            </div>
+
+
+                            <!-- Bootstrap Toast for Payment Confirmation -->
+                            <div class="position-fixed top-50 start-50 translate-middle p-3" style="z-index: 1080;">
+                                <div id="paymentToast" class="toast align-items-center text-center" role="alert" aria-live="assertive" aria-atomic="true">
+                                    <div class="toast-body" id="paymentToastMessage">
+                                        Thank you for your order, we shall be in contact soon!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <style>
+                                /* Custom button colors */
+                                .btn-custom-primary {
+                                    background-color: var(--aag-light-green);
+                                    color: white;
+                                    font-weight: bold;
+                                    border: none;
+                                }
+                                .btn-custom-primary:hover {
+                                    background-color: #3cbf7e; /* slightly darker on hover */
+                                }
+                                .btn-custom-cancel {
+                                    background-color: var(--aag-dark-green);
+                                    color: white;
+                                    font-weight: bold;
+                                    border: none;
+                                }
+                                .btn-custom-cancel:hover {
+                                    background-color: #1f392e; /* slightly darker on hover */
+                                }
+
+                                /* Toast styling */
+                                #paymentToastMessage {
+                                    font-size: 28px !important;
+                                    font-weight: bold !important;
+                                    color: var(--aag-light-green) !important;
+                                    background-color: var(--aag-dark-green) !important;
+                                    padding: 30px 50px !important;
+                                    border-radius: 12px !important;
+                                    box-shadow: 0 5px 20px rgba(0,0,0,0.3) !important;
+                                    text-align: center !important;
+                                }
+
+                                #paymentToast {
+                                    width: auto !important;
+                                    max-width: 90%;
+                                }
+                            </style>
+
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function () {
+                                    const payNowBtn = document.getElementById('payNowBtn');
+                                    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+                                    const paymentForm = document.getElementById('paymentForm');
+                                    const paymentToastEl = document.getElementById('paymentToast');
+                                    const paymentToast = new bootstrap.Toast(paymentToastEl, { delay: 4000 });
+
+                                    // Pay Now Button
+                                    payNowBtn.addEventListener('click', () => {
+                                        if (paymentForm.checkValidity()) {
+                                            paymentToast.show();
+                                            setTimeout(() => {
+                                                localStorage.clear();
+                                                window.location.href = 'home.html';
+                                            }, 1500);
+                                        } else {
+                                            paymentForm.reportValidity();
+                                        }
+                                    });
+
+                                    // Confirm Cancel Button (inside modal)
+                                    confirmCancelBtn.addEventListener('click', () => {
+                                        localStorage.clear();
+                                        window.location.href = 'shop.html';
+                                    });
+                                });
+                            </script>
+
+
+                        </form>
+                    </div>
+
+                    <!-- Order Summary (Right Block) -->
+                    <div class="cart-summary" style="flex:1.2; min-width:250px; border:1px solid #ddd; border-radius:6px; padding:20px;">
+                        <h2>Summary</h2>
+                        <div id="cartItemsContainer"></div>
+                        <div class="coupon mb-3">
+                            <label for="coupon" class="product-description">ENTER COUPON CODE</label>
+                            <input type="text" id="coupon" placeholder="Coupon Code" class="newsletter-input">
+                        </div>
+                        <hr>
+                        <div class="summary-item d-flex justify-content-between mb-1">
+                            <span>SUBTOTAL</span><span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-item d-flex justify-content-between mb-1">
+                            <span>SHIPPING</span><span id="shipping">FREE</span>
+                        </div>
+                        <div class="summary-item d-flex justify-content-between mb-2">
+                            <span>TAXES</span><span id="taxes">$0.00</span>
+                        </div>
+                        <hr>
+                        <div class="summary-item d-flex justify-content-between fw-bold fs-5">
+                            <span>TOTAL</span><span id="total">$0.00</span>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+            </main>
+
+            <!-- Cancel Confirmation Modal -->
+            <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title" id="cancelModalLabel">Cancel Order</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to cancel your order? This will clear your cart.
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, keep order</button>
+                            <button type="button" class="btn btn-danger" id="confirmCancelBtn">Yes, cancel order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bootstrap Toast for Payment Confirmation -->
+            <div class="position-fixed top-50 start-50 translate-middle p-3" style="z-index: 1080;">
+                <div id="paymentToast" class="toast align-items-center text-center" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-body" id="paymentToastMessage">
+                        Thank you for your order, we shall be in contact soon!
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                #paymentToastMessage {
+                    font-size: 28px !important;
+                    font-weight: bold !important;
+                    color: var(--aag-light-green) !important;
+                    background-color: var(--aag-dark-green) !important;
+                    padding: 30px 50px !important;
+                    border-radius: 12px !important;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3) !important;
+                    text-align: center !important;
+                }
+
+                #paymentToast {
+                    width: auto !important;
+                    max-width: 90%;
+                }
+            </style>
+
+            <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const payNowBtn = document.getElementById('payNowBtn');
+                const paymentForm = document.getElementById('paymentForm');
+                const paymentToastEl = document.getElementById('paymentToast');
+                const paymentToast = new bootstrap.Toast(paymentToastEl, { delay: 4000 });
+
+                payNowBtn.addEventListener('click', () => {
+                    if (paymentForm.checkValidity()) {
+                        paymentToast.show();
+                        setTimeout(() => {
+                            localStorage.clear();
+                            window.location.href = 'home.html';
+                        }, 1500); // Give toast time to display
+                    } else {
+                        paymentForm.reportValidity(); // highlight invalid fields
+                    }
+                });
+            });
+            </script>
+
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p class="copyright">&copy; 2025 Aotearoa Adventure Gear. All rights reserved.</p>
+            <div class="footer-links-wrapper">
+                <div class="footer-links">
+                    <a href="home.html">Home</a> | 
+                    <a href="about.html">About</a> | 
+                    <a href="shop.html">Shop</a> | 
+                    <a href="help.html">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS file for dynamic content -->
+    <script src="js/shared.js"></script>
+    <script src="js/payment-options.js"></script>
+
+    <!-- Bootstrap JS-->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

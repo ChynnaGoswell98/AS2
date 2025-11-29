@@ -1,0 +1,123 @@
+/*BIT703_ChynnaJadeGoswell_5096608_Assignment2*/
+
+/* Product Detail Row Layout */
+.product-detail-row {
+    display: flex;                              /* horizontal layout for image + info */
+    gap: 30px;                                  /* spacing between image and info */
+    flex-wrap: wrap;                            /* stack vertically on smaller screens */
+    padding: 20px 0;                            /* vertical spacing around the row */
+}
+
+/* Product Image Styling */
+.product-detail-image img {
+    width: 100%;                                /* image fills container */
+    max-width: 400px;                           /* limit max width */
+    border-radius: 8px;                         /* rounded corners */
+}
+
+/* Product Info Section (Right-hand block) */
+.product-detail-info {
+    flex: 1;                                    /* take remaining space */
+    display: flex;                              /* flex layout for content */
+    flex-direction: column;                     /* stack elements vertically */
+    gap: 10px;                                  /* spacing between items */
+    text-align: center;                         /* center content inside info block */
+}
+
+/* Product Title */
+.product-detail-info h1 {
+    font-size: 28px;                            /* larger heading */
+    color: #2c463a;                           /* dark green text */
+}
+
+/* Star Rating for Product */
+.product-rating {
+    font-size: 16px;
+    color: #f4b400;                          /* gold color for stars */
+}
+
+/* Price Styling */
+.product-price {
+    font-size: 24px;                            /* large price font */
+    color: #48b8c9;                           /* teal-ish price color */
+    font-weight: bold;                          /* emphasize price */
+}
+
+/* Product Description */
+.product-description {
+    font-size: 16px;
+    color: #333;                              /* dark grey for readability */
+}
+
+/* Product Features List */
+.product-features {
+    list-style: disc;                          /* bullet points */
+    padding-left: 0;                           /* remove default ul padding */
+    margin: 0 auto;                            /* center list within block */
+    text-align: left;                          /* left align text */
+    max-width: 300px;                          /* limit width for readability */
+}
+
+.similar-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;                                  /* same spacing as shop page */
+    padding: 10px 0;
+    justify-content: center;                    /* center tiles horizontally */
+}
+
+/* Reviews Section */
+.reviews-row {
+    padding-bottom: 20px;                       /* spacing below review block */
+}
+
+/* Individual Review Card */
+.reviews-row .review {
+    display: flex;                             /* horizontal layout: avatar + content */
+    gap: 15px;                                 /* spacing between avatar and text */
+    margin-bottom: 15px;                       /* spacing between reviews */
+    border: 1px solid #ddd;                  /* subtle border around review */
+    border-radius: 8px;                        /* rounded corners */
+    padding: 10px 15px;                        /* inner padding */
+    background-color: #fafafa;               /* light grey background for contrast */
+}
+
+/* User Avatar */
+.review-avatar img {                    
+    width: 50px;                               /* fixed avatar size */
+    height: 50px;
+    border-radius: 50%;                        /* circular avatar */
+}
+
+/* Review Text Block */
+.review-content {                      
+    flex: 1;                                   /* fill remaining space next to avatar */
+}
+
+/* Author Name */
+.review-author {                        
+    font-weight: bold;                          /* emphasize author */
+    margin: 0;                                  /* reset default margin */
+}
+
+/* Review Date */
+.review-date {                          
+    font-weight: normal;
+    font-size: 12px;
+    color: #666;                              /* grey color for less emphasis */
+    margin-left: 5px;                           /* small spacing from author */
+}
+
+/* Star Rating for Review */
+.review-rating {                        
+    color: #f4b400;                            /* gold stars */
+    font-size: 14px;
+    margin: 3px 0;                               /* small vertical spacing */
+}
+
+/* Review Text Content */
+.review-text {                          
+    font-size: 14px;
+    color: #555;                               /* medium grey for readability */
+}
+
